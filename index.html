@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>GMAT Study Tracker</title>
+<meta name="theme-color" content="#0f1115" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===================== CALENDAR TAB ===================== -->
+  <section id="tab-calendar" class="tab-panel active" data-tab="calendar">
+    <header class="tab-header">
+      <h1>Calendar</h1>
+      <div class="header-actions">
+        <button id="expand-all-btn" class="ghost-btn">Expand all</button>
+        <button id="collapse-all-btn" class="ghost-btn">Collapse all</button>
+      </div>
+    </header>
+    <div id="test-day-banner" class="test-banner"></div>
+    <div id="calendar-weeks" class="week-list"></div>
+    <div id="reference-events" class="reference-note"></div>
+  </section>
+
+  <!-- ===================== TRACKER TAB ===================== -->
+  <section id="tab-tracker" class="tab-panel" data-tab="tracker">
+    <header class="tab-header"><h1>Tracker</h1></header>
+    <form id="tracker-form" class="card form-card">
+      <label>
+        Date
+        <input type="date" id="tf-date" required />
+      </label>
+      <label>
+        Section
+        <select id="tf-section" required>
+          <option value="">Select section</option>
+          <option value="Quant">Quant</option>
+          <option value="Verbal">Verbal</option>
+          <option value="Data Insights">Data Insights</option>
+        </select>
+      </label>
+      <label>
+        Sub-topic
+        <select id="tf-subtopic" required disabled>
+          <option value="">Select section first</option>
+        </select>
+      </label>
+      <div class="two-col">
+        <label>
+          Questions done
+          <input type="number" id="tf-done" min="1" required />
+        </label>
+        <label>
+          Questions correct
+          <input type="number" id="tf-correct" min="0" required />
+        </label>
+      </div>
+      <button type="submit" class="primary-btn">Log session</button>
+    </form>
+    <h2 class="section-title">Session log</h2>
+    <div id="tracker-log" class="log-list"></div>
+  </section>
+
+  <!-- ===================== PROGRESS TAB ===================== -->
+  <section id="tab-progress" class="tab-panel" data-tab="progress">
+    <header class="tab-header"><h1>Progress</h1></header>
+
+    <div class="stat-row">
+      <div class="stat-tile">
+        <span class="stat-value" id="stat-streak">0</span>
+        <span class="stat-label">Day streak</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-value" id="stat-weeks-left">0</span>
+        <span class="stat-label">Weeks to test</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Accuracy by section</h2>
+    <div id="accuracy-donuts" class="donut-row"></div>
+
+    <h2 class="section-title">Mock scores</h2>
+    <form id="mock-form" class="card form-card">
+      <div class="two-col">
+        <label>
+          Date
+          <input type="date" id="mf-date" required />
+        </label>
+        <label>
+          Score (/805)
+          <input type="number" id="mf-score" min="200" max="805" required />
+        </label>
+      </div>
+      <button type="submit" class="primary-btn">Add mock score</button>
+    </form>
+    <div id="mock-chart" class="mock-chart"></div>
+    <div id="mock-list" class="log-list"></div>
+  </section>
+
+  <!-- ===================== SUB-TOPICS TAB ===================== -->
+  <section id="tab-subtopics" class="tab-panel" data-tab="subtopics">
+    <header class="tab-header"><h1>Sub-topics</h1></header>
+    <div id="subtopics-list"></div>
+  </section>
+
+  <!-- ===================== DRILL TAB ===================== -->
+  <section id="tab-drill" class="tab-panel" data-tab="drill">
+    <header class="tab-header"><h1>Quick Drill</h1></header>
+    <div id="drill-menu" class="drill-menu">
+      <button class="drill-mode-btn" data-mode="mental-math">
+        <span class="drill-mode-title">Mental Math</span>
+        <span class="drill-mode-sub">30s &middot; 4 options</span>
+      </button>
+      <button class="drill-mode-btn" data-mode="verbal-flash">
+        <span class="drill-mode-title">Verbal Flash</span>
+        <span class="drill-mode-sub">90s &middot; Critical Reasoning</span>
+      </button>
+      <button class="drill-mode-btn" data-mode="di-flash">
+        <span class="drill-mode-title">DI Flash</span>
+        <span class="drill-mode-sub">60s &middot; Data Sufficiency</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Full-screen drill overlay (hides bottom nav while active) -->
+  <div id="drill-overlay" class="drill-overlay hidden">
+    <div class="drill-timer-track"><div id="drill-timer-bar" class="drill-timer-bar"></div></div>
+    <div class="drill-question-wrap">
+      <div id="drill-category" class="drill-category"></div>
+      <div id="drill-prompt" class="drill-prompt"></div>
+      <div id="drill-options" class="drill-options"></div>
+      <div id="drill-feedback" class="drill-feedback hidden"></div>
+    </div>
+    <div class="drill-footer">
+      <button id="drill-exit-btn" class="ghost-btn">Done</button>
+      <button id="drill-next-btn" class="primary-btn hidden">Next</button>
+    </div>
+  </div>
+
+  <!-- ===================== BOTTOM NAV ===================== -->
+  <nav id="bottom-nav" class="bottom-nav">
+    <button class="nav-btn active" data-tab="calendar">
+      <span class="nav-icon">&#128197;</span><span>Calendar</span>
+    </button>
+    <button class="nav-btn" data-tab="tracker">
+      <span class="nav-icon">&#9999;&#65039;</span><span>Tracker</span>
+    </button>
+    <button class="nav-btn" data-tab="progress">
+      <span class="nav-icon">&#128200;</span><span>Progress</span>
+    </button>
+    <button class="nav-btn" data-tab="subtopics">
+      <span class="nav-icon">&#128218;</span><span>Sub-topics</span>
+    </button>
+    <button class="nav-btn" data-tab="drill">
+      <span class="nav-icon">&#9889;</span><span>Drill</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="js/dateUtils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/calendar-data.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/tracker.js"></script>
+<script src="js/subtopics.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/drill.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
